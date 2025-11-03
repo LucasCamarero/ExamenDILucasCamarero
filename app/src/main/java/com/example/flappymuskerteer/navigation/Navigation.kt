@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -32,6 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -39,13 +41,14 @@ import androidx.navigation.compose.rememberNavController
 import com.example.flappymuskerteer.screen.AboutScreen
 import com.example.flappymuskerteer.screen.GameScreen
 import com.example.flappymuskerteer.screen.SettingsScreen
+import com.example.flappymuskerteer.viewmodel.GameViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen() {
     var navController = rememberNavController()
     val context: Context = LocalContext.current
-    //val musicViewModel: MusicViewModel = viewModel()
+    val gameViewModel: GameViewModel = viewModel()
 
     Scaffold(
         // barra superior
@@ -72,10 +75,10 @@ fun MainScreen() {
                     GameScreen()
                 }
                 composable("about") {
-                    AboutScreen(navController)
+                    AboutScreen()
                 }
                 composable("settings") {
-                    SettingsScreen()
+                    SettingsScreen(gameViewModel)
                 }
             }
         }
@@ -186,7 +189,7 @@ fun BottomBar(navController: NavHostController) {
 
         // About
         NavigationBarItem(
-            icon = { Icon(Icons.Default.Build, contentDescription = "about") },
+            icon = { Icon(Icons.Default.Info, contentDescription = "about") },
             selected = navController.currentBackStackEntry?.destination?.route == "about",
             onClick = {
                 navController.navigate("about") {
