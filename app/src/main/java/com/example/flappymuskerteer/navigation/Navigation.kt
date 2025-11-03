@@ -72,7 +72,7 @@ fun MainScreen() {
                 startDestination = "home"
             ) {
                 composable("home") {
-                    GameScreen()
+                    GameScreen(gameViewModel)
                 }
                 composable("about") {
                     AboutScreen()
